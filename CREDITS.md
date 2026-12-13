@@ -18,7 +18,8 @@ All sound banks in this repository are assembled exclusively from permissively l
 | Preset(s) | Upstream Source | Author(s) | License | Source URL |
 |---|---|---|---|---|
 | **B000:P000–P018** (Strings, Brass, Woodwinds, Harp, Timpani, Pipe Organ) | VSCO 2 Community Edition (`VSCO-2-CE`) | Versilian Studios / Sam Gossner | **CC0 1.0 Public Domain** | https://github.com/sgossner/VSCO-2-CE |
-| **B000:P020 Strat Clean Direct** | FreePats `electric-guitar-FSBS-direct` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats/electric-guitar-FSBS-direct |
+| **B000:P019 Strat Clean Amp** | FreePats `electric-guitar-FSBS-clean` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats/electric-guitar-FSBS-clean |
+| **B000:P020 Strat Jazz Amp** | FreePats `electric-guitar-FSBS-jazz` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats/electric-guitar-FSBS-jazz |
 | **B000:P021 Strat Overdrive** | FreePats `electric-guitar-FSBS-dist1` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats/electric-guitar-FSBS-dist1 |
 | **B000:P022–P024 Basses** | FreePats `electric-bass-YR` & `lately-bass` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats |
 

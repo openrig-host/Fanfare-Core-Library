@@ -553,29 +553,59 @@ class SF2Builder:
 
     def add_sfz_preset(self, sfz_path: str, dst_bank: int, dst_preset: int,
                        dst_name: str, default_release: float = 0.45,
-                       default_attack: float = 0.005, gain_db: float = 0.0):
+                       default_attack: float = 0.005, gain_db: float = 0.0,
+                       balance_vel_layers: bool = True):
         regions = parse_sfz_regions(sfz_path)
         if not regions:
             raise ValueError(f"No regions parsed from SFZ: {sfz_path}")
+
+        # Filter usable regions first so we can measure per-velocity-layer RMS
+        usable = []
+        for reg in regions:
+            if "seq_position" in reg and int(float(reg["seq_position"])) > 1:
+                continue
+            if "lorand" in reg and float(reg["lorand"]) > 0.001:
+                continue
+            if "sw_lokey" in reg or "sw_last" in reg:
+                continue
+            wav_path = reg["_sample_path"]
+            if not os.path.exists(wav_path):
+                continue
+            usable.append(reg)
+
+        if not usable:
+            raise ValueError(f"No usable WAV zones found in SFZ: {sfz_path}")
+
+        # Measure per-velocity-layer RMS and compute a clean PCM gain boost for softer layers
+        # so SF2's built-in velocity curve doesn't double-attenuate already-quiet pp recordings.
+        vel_layer_gain = {}
+        if balance_vel_layers:
+            import numpy as np
+            layer_rms = {}
+            for reg in usable:
+                lovel = max(0, min(127, int(float(reg.get("lovel", "0")))))
+                hivel = max(0, min(127, int(float(reg.get("hivel", "127")))))
+                vr = (lovel, hivel)
+                rate, ch, l_pcm, r_pcm = read_wav_pcm16(reg["_sample_path"])
+                arr = np.frombuffer(l_pcm, dtype=np.int16).astype(np.float32) / 32768.0
+                if len(arr) > 0:
+                    rms = float(np.sqrt(np.mean(arr * arr)))
+                    layer_rms.setdefault(vr, []).append(rms)
+            if len(layer_rms) > 1:
+                avg_rms = {vr: sum(vals) / len(vals) for vr, vals in layer_rms.items() if vals}
+                target_rms = max(avg_rms.values())
+                for vr, r in avg_rms.items():
+                    if r > 1e-6 and target_rms > r:
+                        # Cap boost at +14 dB (5x) so noise floor never blows up
+                        vel_layer_gain[vr] = min(5.0, target_rms / r)
 
         inst_idx = len(self.inst)
         final_name = dst_name.strip()[:20]
         self.inst.append((final_name, len(self.ibag)))
 
         added_zones = 0
-        for reg in regions:
-            # Skip non-first round-robins (seq_position > 1 or lorand > 0) so SF2 doesn't layer all RRs at once
-            if "seq_position" in reg and int(float(reg["seq_position"])) > 1:
-                continue
-            if "lorand" in reg and float(reg["lorand"]) > 0.001:
-                continue
-            if "sw_lokey" in reg or "sw_last" in reg:
-                # Keyswitched SFZ — prefer non-KS SFZ files, but skip extra switches if encountered
-                continue
-
+        for reg in usable:
             wav_path = reg["_sample_path"]
-            if not os.path.exists(wav_path):
-                continue
 
             if "key" in reg:
                 lokey = hikey = root = parse_note(reg["key"])
@@ -594,9 +624,24 @@ class SF2Builder:
             if lmode_str in ("loop_continuous", "loop_sustain") and lend > lstart:
                 sf2_loop_mode = 1 if lmode_str == "loop_continuous" else 3
 
-            wkey = (wav_path, lstart, lend, root)
+            vol_db = float(reg.get("volume", "0")) + gain_db
+            pos_gain = (10.0 ** (vol_db / 20.0)) if vol_db > 0.0 else 1.0
+            layer_boost = vel_layer_gain.get((lovel, hivel), 1.0)
+            pcm_scale = round(pos_gain * layer_boost, 4)
+
+            wkey = (wav_path, lstart, lend, root, pcm_scale)
             if wkey not in self._wav_cache:
                 rate, ch, left_pcm, right_pcm = read_wav_pcm16(wav_path)
+                if pcm_scale != 1.0:
+                    import numpy as np
+                    def scale_pcm(raw_b: bytes, scale: float) -> bytes:
+                        a = np.frombuffer(raw_b, dtype=np.int16).astype(np.float32)
+                        peak = float(np.max(np.abs(a))) if len(a) > 0 else 0.0
+                        safe_scale = min(scale, 31000.0 / peak) if peak > 1.0 else scale
+                        return np.clip(a * safe_scale, -32768.0, 32767.0).astype(np.int16).tobytes()
+                    left_pcm = scale_pcm(left_pcm, pcm_scale)
+                    if right_pcm is not None:
+                        right_pcm = scale_pcm(right_pcm, pcm_scale)
                 base_sname = os.path.splitext(os.path.basename(wav_path))[0][:18]
                 if ch == 1:
                     s_l = self._append_raw_sample(base_sname, left_pcm, rate, root, lstart, lend, 1, 0)
@@ -611,8 +656,7 @@ class SF2Builder:
 
             atk = float(reg.get("ampeg_attack", str(default_attack)))
             rel = float(reg.get("ampeg_release", str(default_release)))
-            vol_db = float(reg.get("volume", "0")) + gain_db
-            atten_cb = max(0, min(1440, int(round(-vol_db * 10.0))))
+            atten_cb = max(0, min(1440, int(round(-vol_db * 10.0)))) if vol_db < 0.0 else 0
             tune_cents = int(round(float(reg.get("tune", "0"))))
             transpose = int(round(float(reg.get("transpose", "0"))))
             pan_sfz = float(reg.get("pan", "0"))
