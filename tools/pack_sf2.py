@@ -766,6 +766,7 @@ class SF2Builder:
 
             clamp_lo = layer.get("lokey", 0)
             clamp_hi = layer.get("hikey", 127)
+            vel_split = layer.get("velSplit", None)  # Optional custom velocity crossover for 2-layer instruments
             pan_offset = max(-450, min(450, int(layer.get("panOffset", 0))))
             layer_atk = layer.get("attack", 0.08)
             layer_rel = layer.get("release", 0.65)
@@ -797,6 +798,11 @@ class SF2Builder:
                 else:
                     lovel = max(0, min(127, int(float(reg.get("lovel", "0")))))
                     hivel = max(0, min(127, int(float(reg.get("hivel", "127")))))
+                    if vel_split is not None and len(distinct_vels) == 2:
+                        if (lovel, hivel) == distinct_vels[0]:
+                            lovel, hivel = 0, int(vel_split)
+                        elif (lovel, hivel) == distinct_vels[1]:
+                            lovel, hivel = int(vel_split) + 1, 127
 
                 lmode_str = reg.get("loop_mode", "").lower()
                 lstart = int(float(reg.get("loop_start", "0")))

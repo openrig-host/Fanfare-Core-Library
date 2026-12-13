@@ -70,13 +70,20 @@
     {
       "dstBank": 0, "dstPreset": 29, "name": "VSCO Full Orchestra",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "lokey": 24, "hikey": 52, "panOffset":  145, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",  "velSelect": "all", "lokey": 36, "hikey": 64, "panOffset":   90, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",  "velSelect": "all", "lokey": 48, "hikey": 76, "panOffset":  -45, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz", "velSelect": "all", "lokey": 55, "hikey": 100,"panOffset": -140, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/TubaSus.sfz",         "velSelect": "all", "lokey": 28, "hikey": 48, "panOffset":  120, "attack": 0.06, "release": 0.55, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FHornSus.sfz",        "velSelect": "all", "lokey": 46, "hikey": 72, "panOffset":  -95, "attack": 0.07, "release": 0.60, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FluteExpVib.sfz",     "velSelect": "all", "lokey": 64, "hikey": 96, "panOffset": -115, "attack": 0.06, "release": 0.55, "gainDb": 12.0 }
+        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "velSplit": 95, "lokey": 24, "hikey": 52, "panOffset":  145, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",  "velSelect": "all", "velSplit": 95, "lokey": 36, "hikey": 64, "panOffset":   90, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",  "velSelect": "all", "velSplit": 95, "lokey": 48, "hikey": 76, "panOffset":  -45, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz", "velSelect": "all", "velSplit": 95, "lokey": 55, "hikey": 100,"panOffset": -140, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/TubaSus.sfz",         "velSelect": "all", "velSplit": 95, "lokey": 28, "hikey": 48, "panOffset":  120, "attack": 0.06, "release": 0.55, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/FHornSus.sfz",        "velSelect": "all", "velSplit": 95, "lokey": 46, "hikey": 72, "panOffset":  -95, "attack": 0.07, "release": 0.60, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/FluteExpVib.sfz",     "velSelect": "all", "velSplit": 95, "lokey": 64, "hikey": 96, "panOffset": -115, "attack": 0.06, "release": 0.55, "gainDb": 12.0 }
+      ]
+    },
+    {
+      "dstBank": 0, "dstPreset": 30, "name": "VSCO Bass & Timpani",
+      "composite": [
+        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "velSplit": 95, "lokey": 24, "hikey": 60, "panOffset":   75, "attack": 0.06,  "release": 0.65, "gainDb": 12.0 },
+        { "sfz": "../sources/VSCO-2-CE/Timpani.sfz",         "velSelect": "all",                 "lokey": 36, "hikey": 60, "panOffset":  -65, "attack": 0.003, "release": 1.50, "gainDb": 10.0 }
       ]
     }
   ]
