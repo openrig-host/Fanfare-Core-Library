@@ -20,7 +20,8 @@ All sound banks in this repository are assembled exclusively from permissively l
 
 | Preset(s) | Upstream Source | Author(s) | License | Source URL |
 |---|---|---|---|---|
-| **B000:P000–P003, P007–P016, P025–P042** (String, Brass, Sax, Woodwind, Choir, Harp & Percussion Sections + Panned Ensembles) | No Budget Orchestra (`nbo_2.zip`) | Jeff Glatt (j_e_f_f_g) | **CC BY 3.0** | http://www.bandshed.net/sounds/sfz/ |
+| **B000:P000, P002–P003, P007–P016, P025–P041** (String, Brass, Sax, Woodwind, Harp & Percussion Sections + Panned Ensembles) | No Budget Orchestra (`nbo_2.zip`) | Jeff Glatt (`j_e_f_f_g`) | **CC BY-SA 4.0** | http://www.bandshed.net/sounds/sfz/ |
+| **B000:P001 NBO Viola** | No Budget Orchestra (`SoloViola`) | Dragomir Smolken / Karoryfer Lecolds; SFZ by Jeff Glatt | **CC BY 3.0** | http://www.bandshed.net/sounds/sfz/ |
 | **B000:P004–P006, P017–P018** (Solo Violin, Pizzicato, Spiccato, Pipe Organ Full & Soft) | VSCO 2 Community Edition (`VSCO-2-CE`) | Versilian Studios / Sam Gossner | **CC0 1.0 Public Domain** | https://github.com/sgossner/VSCO-2-CE |
 | **B000:P043–P046** (Orchestra Pad, Synth Strings 1–2, Brass Section) | GeneralUser GS v2.0 (`GeneralUser-GS.sf2`) | S. Christian Collins | **GeneralUser GS License v2.0** | https://www.schristiancollins.com/generaluser.php |
 | **B000:P019 Strat Clean Amp** | FreePats `electric-guitar-FSBS-clean` | FreePats contributors | **CC0 1.0 Public Domain** | https://github.com/freepats/electric-guitar-FSBS-clean |
@@ -33,4 +34,5 @@ All sound banks in this repository are assembled exclusively from permissively l
 - **CC0 1.0 Public Domain:** No rights reserved. Free for any personal or commercial use, modification, and redistribution. https://creativecommons.org/publicdomain/zero/1.0/
 - **CC BY 3.0 / 4.0:** Free to share, adapt, and use for any purpose, including commercially, with attribution. https://creativecommons.org/licenses/by/3.0/
 - **MIT License:** Free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to preserving the copyright and permission notice.
-- **GeneralUser GS License v2.0:** Free for personal and commercial music production, modification, and software bundling/redistribution.
+- **CC BY-SA 4.0:** Free to share, adapt, and use commercially with attribution and ShareAlike on redistributed derivatives. https://creativecommons.org/licenses/by-sa/4.0/
+- **GeneralUser GS License v2.0:** Free for personal and commercial music production, modification, and software bundling/redistribution (note: per the author's v2.0 license, legacy upstream sample provenance from early 2000s public repositories is provided "as is").
