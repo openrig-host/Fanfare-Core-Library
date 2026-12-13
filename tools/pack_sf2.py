@@ -152,7 +152,7 @@ def parse_sfz_regions(sfz_path: str):
         lines.append(line)
     clean = "\n".join(lines)
 
-    # Expand simple #include "..."
+    # Expand simple #include "..." and #define $VAR value
     def _inc(m):
         inc_path = os.path.join(base_dir, m.group(1).replace("\\", os.sep).replace("/", os.sep))
         if os.path.exists(inc_path):
@@ -161,9 +161,17 @@ def parse_sfz_regions(sfz_path: str):
 
     clean = re.sub(r'#include\s+"([^"]+)"', _inc, clean)
 
+    defines = {}
+    def _def(m):
+        defines[m.group(1)] = m.group(2).strip()
+        return ""
+    clean = re.sub(r'#define\s+(\$[A-Za-z0-9_]+)\s+([^\r\n]+)', _def, clean)
+    for k, v in sorted(defines.items(), key=lambda kv: -len(kv[0])):
+        clean = clean.replace(k, v)
+
     # Tokenize headers (<global>, <control>, <group>, <region>) and opcode=value pairs
     # Note: sample= paths can contain spaces, so parse by locating headers & known opcode keys!
-    header_pat = re.compile(r"<(control|global|group|region|master)>", re.IGNORECASE)
+    header_pat = re.compile(r"<(control|global|group|region|master|curve|effect|midi)>", re.IGNORECASE)
     opcode_pat = re.compile(r"([a-zA-Z0-9_]+)\s*=")
 
     sections = []
