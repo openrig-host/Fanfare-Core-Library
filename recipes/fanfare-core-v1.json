@@ -1,0 +1,28 @@
+{
+  "name": "Fanfare Core v1.0",
+  "engineer": "Fanfare Sound Library",
+  "copyright": "MIT / CC BY 3.0 / CC0 — Commercial & Non-Commercial Use Allowed (see CREDITS.md)",
+  "comment": "Fanfare Core v1.0 flagship stage bank: Chateau Grand & 6-layer Salamander C5 Grand (Alexander Holm, CC BY 3.0; Chateau edits by John Nebauer & GD Craft), FreePats Yamaha RBX Finger/Picked Bass & Lately Bass (CC0), FluidR3_GM Funk Clavinet & Silky Pad (Frank Wen, MIT), and the complete MuseScore General GM + variation banks & drum kits (S. Christian Collins / MuseScore, MIT).",
+  "output": "../dist/Fanfare-Core-v1.sf2",
+  "sources": {
+    "chateau": "../sources/Chateau_Grand__Extra_layers_.sf2",
+    "salamander": "../sources/SalamanderGrandPiano-SF2-V3+20200602/SalamanderGrandPiano-V3+20200602.sf2",
+    "musescore": "../sources/MuseScore_General.sf2",
+    "fluid": "../sources/FluidR3_GM.sf2"
+  },
+  "presets": [
+    { "dstBank": 0, "dstPreset": 0,  "name": "Chateau Grand",       "source": "chateau",    "srcBank": 0, "srcPreset": 0 },
+    { "dstBank": 0, "dstPreset": 1,  "name": "Salamander C5 Grand", "source": "salamander", "srcBank": 0, "srcPreset": 0, "maxVelLayers": 6 },
+    { "dstBank": 1, "dstPreset": 7,  "name": "Funk Clavinet",       "source": "fluid",      "srcBank": 0, "srcPreset": 7 },
+    { "dstBank": 1, "dstPreset": 33, "name": "RBX Finger Bass",     "sfz": "../sources/freepats/electric-bass-YR/FingerBassYR 20190930.sfz", "release": 0.25 },
+    { "dstBank": 1, "dstPreset": 34, "name": "RBX Picked Bass",     "sfz": "../sources/freepats/electric-bass-YR/PickedBassYR 20190930.sfz", "release": 0.25 },
+    { "dstBank": 1, "dstPreset": 38, "name": "Lately Bass",         "sfz": "../sources/freepats/lately-bass/LatelyBass 20240409.sfz",        "release": 0.20 },
+    { "dstBank": 1, "dstPreset": 89, "name": "Silky Pad",           "source": "fluid",      "srcBank": 0, "srcPreset": 89 }
+  ],
+  "bulkImports": [
+    {
+      "source": "musescore",
+      "banks": [0, 1, 8, 16, 17, 128]
+    }
+  ]
+}
