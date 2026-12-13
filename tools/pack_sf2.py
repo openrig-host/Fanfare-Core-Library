@@ -695,6 +695,186 @@ class SF2Builder:
         self.pbag.append((len(self.pgen), len(self.pmod)))
         self.pgen.append((GEN_INSTRUMENT, inst_idx))
 
+    def add_composite_sfz_preset(self, layers: list, dst_bank: int, dst_preset: int,
+                                 dst_name: str, base_dir: str):
+        """Combine multiple SFZ instruments into one layered/split SF2 preset with
+        optional velocity-layer selection ('low'/'high'/'all'), key range clamping,
+        custom attack/release envelopes, and orchestral stereo panning."""
+        inst_idx = len(self.inst)
+        final_name = dst_name.strip()[:20]
+        self.inst.append((final_name, len(self.ibag)))
+
+        total_zones = 0
+        for layer in layers:
+            sfz_rel = layer["sfz"]
+            sfz_path = sfz_rel if os.path.isabs(sfz_rel) else os.path.normpath(os.path.join(base_dir, sfz_rel))
+            regions = parse_sfz_regions(sfz_path)
+            usable = []
+            for reg in regions:
+                if "seq_position" in reg and int(float(reg["seq_position"])) > 1:
+                    continue
+                if "lorand" in reg and float(reg["lorand"]) > 0.001:
+                    continue
+                if "sw_lokey" in reg or "sw_last" in reg:
+                    continue
+                if not os.path.exists(reg["_sample_path"]):
+                    continue
+                usable.append(reg)
+            if not usable:
+                continue
+
+            vel_select = layer.get("velSelect", "all").lower()
+            distinct_vels = sorted({
+                (max(0, min(127, int(float(r.get("lovel", "0"))))),
+                 max(0, min(127, int(float(r.get("hivel", "127"))))))
+                for r in usable
+            })
+
+            if vel_select == "low" and len(distinct_vels) > 1:
+                keep_vr = distinct_vels[0]
+                usable = [
+                    r for r in usable
+                    if (max(0, min(127, int(float(r.get("lovel", "0"))))),
+                        max(0, min(127, int(float(r.get("hivel", "127")))))) == keep_vr
+                ]
+            elif vel_select == "high" and len(distinct_vels) > 1:
+                keep_vr = distinct_vels[-1]
+                usable = [
+                    r for r in usable
+                    if (max(0, min(127, int(float(r.get("lovel", "0"))))),
+                        max(0, min(127, int(float(r.get("hivel", "127")))))) == keep_vr
+                ]
+
+            # Per-velocity-layer RMS balancing when keeping multiple velocity layers
+            vel_layer_gain = {}
+            if vel_select == "all" and len(distinct_vels) > 1:
+                import numpy as np
+                layer_rms = {}
+                for reg in usable:
+                    vr = (max(0, min(127, int(float(reg.get("lovel", "0"))))),
+                          max(0, min(127, int(float(reg.get("hivel", "127"))))))
+                    _, _, l_pcm, _ = read_wav_pcm16(reg["_sample_path"])
+                    arr = np.frombuffer(l_pcm, dtype=np.int16).astype(np.float32) / 32768.0
+                    if len(arr) > 0:
+                        layer_rms.setdefault(vr, []).append(float(np.sqrt(np.mean(arr * arr))))
+                if len(layer_rms) > 1:
+                    avg_rms = {vr: sum(vals) / len(vals) for vr, vals in layer_rms.items() if vals}
+                    target_rms = max(avg_rms.values())
+                    for vr, r in avg_rms.items():
+                        if r > 1e-6 and target_rms > r:
+                            vel_layer_gain[vr] = min(5.0, target_rms / r)
+
+            clamp_lo = layer.get("lokey", 0)
+            clamp_hi = layer.get("hikey", 127)
+            pan_offset = max(-450, min(450, int(layer.get("panOffset", 0))))
+            layer_atk = layer.get("attack", 0.08)
+            layer_rel = layer.get("release", 0.65)
+            layer_gain_db = float(layer.get("gainDb", 12.0))
+
+            # Gentle stereo balance attenuation when panning stereo samples (-450..+450)
+            # pan_offset < 0 shifts left (attenuates right slightly); > 0 shifts right (attenuates left slightly)
+            pan_frac = pan_offset / 500.0  # -0.9..+0.9
+            left_pan_cb = int(round(max(0.0, pan_frac) * 35.0))   # up to ~3.5 dB on opposite side
+            right_pan_cb = int(round(max(0.0, -pan_frac) * 35.0))
+
+            for reg in usable:
+                wav_path = reg["_sample_path"]
+                if "key" in reg:
+                    lokey = hikey = root = parse_note(reg["key"])
+                else:
+                    lokey = parse_note(reg.get("lokey", "0"))
+                    hikey = parse_note(reg.get("hikey", "127"))
+                    root = parse_note(reg.get("pitch_keycenter", str(lokey)))
+
+                # Clamp to layer key window
+                lokey = max(lokey, clamp_lo)
+                hikey = min(hikey, clamp_hi)
+                if lokey > hikey:
+                    continue
+
+                if vel_select in ("low", "high"):
+                    lovel, hivel = 0, 127
+                else:
+                    lovel = max(0, min(127, int(float(reg.get("lovel", "0")))))
+                    hivel = max(0, min(127, int(float(reg.get("hivel", "127")))))
+
+                lmode_str = reg.get("loop_mode", "").lower()
+                lstart = int(float(reg.get("loop_start", "0")))
+                lend = int(float(reg.get("loop_end", "0")))
+                sf2_loop_mode = 0
+                if lmode_str in ("loop_continuous", "loop_sustain") and lend > lstart:
+                    sf2_loop_mode = 1 if lmode_str == "loop_continuous" else 3
+
+                vol_db = float(reg.get("volume", "0")) + layer_gain_db
+                pos_gain = (10.0 ** (vol_db / 20.0)) if vol_db > 0.0 else 1.0
+                orig_vr = (max(0, min(127, int(float(reg.get("lovel", "0"))))),
+                           max(0, min(127, int(float(reg.get("hivel", "127"))))))
+                layer_boost = vel_layer_gain.get(orig_vr, 1.0)
+                pcm_scale = round(pos_gain * layer_boost, 4)
+
+                wkey = (wav_path, lstart, lend, root, pcm_scale)
+                if wkey not in self._wav_cache:
+                    rate, ch, left_pcm, right_pcm = read_wav_pcm16(wav_path)
+                    if pcm_scale != 1.0:
+                        import numpy as np
+                        def scale_pcm(raw_b: bytes, scale: float) -> bytes:
+                            a = np.frombuffer(raw_b, dtype=np.int16).astype(np.float32)
+                            peak = float(np.max(np.abs(a))) if len(a) > 0 else 0.0
+                            safe_scale = min(scale, 31000.0 / peak) if peak > 1.0 else scale
+                            return np.clip(a * safe_scale, -32768.0, 32767.0).astype(np.int16).tobytes()
+                        left_pcm = scale_pcm(left_pcm, pcm_scale)
+                        if right_pcm is not None:
+                            right_pcm = scale_pcm(right_pcm, pcm_scale)
+                    base_sname = os.path.splitext(os.path.basename(wav_path))[0][:18]
+                    if ch == 1:
+                        s_l = self._append_raw_sample(base_sname, left_pcm, rate, root, lstart, lend, 1, 0)
+                        self._wav_cache[wkey] = (s_l, None)
+                    else:
+                        s_l = self._append_raw_sample(base_sname + "_L", left_pcm, rate, root, lstart, lend, 4, 0)
+                        s_r = self._append_raw_sample(base_sname + "_R", right_pcm, rate, root, lstart, lend, 2, s_l)
+                        self.shdr[s_l][8] = s_r
+                        self._wav_cache[wkey] = (s_l, s_r)
+
+                s_l, s_r = self._wav_cache[wkey]
+                base_atten = max(0, min(1440, int(round(-vol_db * 10.0)))) if vol_db < 0.0 else 0
+                tune_cents = int(round(float(reg.get("tune", "0"))))
+                transpose = int(round(float(reg.get("transpose", "0"))))
+
+                def emit_zone(sample_id: int, pan_val: int, extra_atten_cb: int = 0):
+                    self.ibag.append((len(self.igen), len(self.imod)))
+                    self.igen.append((GEN_KEY_RANGE, (hikey << 8) | lokey))
+                    if lovel > 0 or hivel < 127:
+                        self.igen.append((GEN_VEL_RANGE, (hivel << 8) | lovel))
+                    self.igen.append((GEN_PAN, u16(max(-500, min(500, pan_val)))))
+                    self.igen.append((GEN_ATTACK_VOL_ENV, u16(sec_to_timecents(layer_atk))))
+                    self.igen.append((GEN_RELEASE_VOL_ENV, u16(sec_to_timecents(layer_rel))))
+                    att = min(1440, base_atten + extra_atten_cb)
+                    if att > 0:
+                        self.igen.append((GEN_INIT_ATTENUATION, u16(att)))
+                    if transpose != 0:
+                        self.igen.append((GEN_COARSE_TUNE, u16(transpose)))
+                    if tune_cents != 0:
+                        self.igen.append((GEN_FINE_TUNE, u16(tune_cents)))
+                    if sf2_loop_mode != 0:
+                        self.igen.append((GEN_SAMPLE_MODES, sf2_loop_mode))
+                    self.igen.append((GEN_OVERRIDING_ROOT_KEY, root))
+                    self.igen.append((GEN_SAMPLE_ID, sample_id))
+
+                if s_r is None:
+                    emit_zone(s_l, pan_offset, 0)
+                else:
+                    emit_zone(s_l, max(-500, -500 + pan_offset // 2), left_pan_cb)
+                    emit_zone(s_r, min(500, 500 + pan_offset // 2), right_pan_cb)
+                total_zones += 1
+
+        if total_zones == 0:
+            raise ValueError(f"Composite preset '{dst_name}' produced 0 zones")
+
+        pbag_idx = len(self.pbag)
+        self.phdr.append((final_name, dst_preset, dst_bank, pbag_idx, 0, 0, 0))
+        self.pbag.append((len(self.pgen), len(self.pmod)))
+        self.pgen.append((GEN_INSTRUMENT, inst_idx))
+
     @staticmethod
     def _chunk(tag: bytes, payload: bytes) -> bytes:
         pad = b"\x00" if (len(payload) % 2 == 1) else b""
@@ -872,7 +1052,15 @@ def main():
         )
         all_entries.sort(key=lambda e: (e["dstBank"], e["dstPreset"]))
         for e in all_entries:
-            if "sfz" in e:
+            if "composite" in e:
+                builder.add_composite_sfz_preset(
+                    layers=e["composite"],
+                    dst_bank=e["dstBank"],
+                    dst_preset=e["dstPreset"],
+                    dst_name=e["name"],
+                    base_dir=base_dir,
+                )
+            elif "sfz" in e:
                 sfz_rel = e["sfz"]
                 sfz_full = sfz_rel if os.path.isabs(sfz_rel) else os.path.normpath(os.path.join(base_dir, sfz_rel))
                 builder.add_sfz_preset(
