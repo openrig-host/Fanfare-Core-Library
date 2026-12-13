@@ -8,7 +8,8 @@
     "chateau": "../sources/Chateau_Grand__Extra_layers_.sf2",
     "salamander": "../sources/SalamanderGrandPiano-SF2-V3+20200602/SalamanderGrandPiano-V3+20200602.sf2",
     "musescore": "../sources/MuseScore_General.sf2",
-    "fluid": "../sources/FluidR3_GM.sf2"
+    "fluid": "../sources/FluidR3_GM.sf2",
+    "gu": "../sources/upgrades/GeneralUser-GS.sf2"
   },
   "presets": [
     { "dstBank": 0, "dstPreset": 0,  "name": "Chateau Grand",       "source": "chateau",    "srcBank": 0, "srcPreset": 0 },
@@ -16,8 +17,10 @@
     { "dstBank": 0, "dstPreset": 2,  "name": "Yamaha CP80",         "sfz": "../sources/eps/GregSullivan.E-Pianos/CP80/CP80.sfz",                       "release": 0.45, "gainDb": 3.0 },
     { "dstBank": 0, "dstPreset": 4,  "name": "1977 Rhodes MkI",     "sfz": "../sources/eps/jlearman.jRhodes3d/jRhodes3d-st-no-xfade.sfz",              "release": 0.35, "gainDb": 3.0 },
     { "dstBank": 0, "dstPreset": 5,  "name": "DX7 FM Piano 1",      "sfz": "../sources/eps/fm-piano1/FM-Piano1 20190916.sfz",                          "release": 0.40, "gainDb": 3.0 },
-    { "dstBank": 0, "dstPreset": 21, "name": "Hohner Accordion",    "sfz": "../sources/freepats/button-accordion-HN/PRESET Button Accordion HN tuned.sfz", "release": 0.25, "gainDb": 4.0 },
-    { "dstBank": 0, "dstPreset": 23, "name": "Tango Accordion",     "source": "fluid",      "srcBank": 0, "srcPreset": 23 },
+    { "dstBank": 0, "dstPreset": 21, "name": "GU Accordion",        "source": "gu",         "srcBank": 0, "srcPreset": 21 },
+    { "dstBank": 0, "dstPreset": 23, "name": "GU Bandoneon",        "source": "gu",         "srcBank": 0, "srcPreset": 23 },
+    { "dstBank": 0, "dstPreset": 50, "name": "GU Synth Strings 1",  "source": "gu",         "srcBank": 0, "srcPreset": 50 },
+    { "dstBank": 0, "dstPreset": 51, "name": "GU Synth Strings 2",  "source": "gu",         "srcBank": 0, "srcPreset": 51 },
     { "dstBank": 1, "dstPreset": 4,  "name": "Wurlitzer EP200",     "sfz": "../sources/eps/GregSullivan.E-Pianos/Wurlitzer EP200/Wurlitzer EP200.sfz", "release": 0.35, "gainDb": 3.0 },
     { "dstBank": 1, "dstPreset": 5,  "name": "DX7 FM Piano 2",      "sfz": "../sources/eps/fm-piano2/FM-Piano2 20161112.sfz",                          "release": 0.40, "gainDb": 3.0 },
     { "dstBank": 1, "dstPreset": 6,  "name": "Hohner Pianet T",     "sfz": "../sources/eps/GregSullivan.E-Pianos/Pianet T/Pianet T.sfz",               "release": 0.35, "gainDb": 3.0 },
@@ -27,7 +30,8 @@
     { "dstBank": 1, "dstPreset": 34, "name": "RBX Picked Bass",     "sfz": "../sources/freepats/electric-bass-YR/PickedBassYR 20190930.sfz",           "release": 0.25, "gainDb": 4.0 },
     { "dstBank": 1, "dstPreset": 38, "name": "Lately Bass",         "sfz": "../sources/freepats/lately-bass/LatelyBass 20240409.sfz",                "release": 0.20, "gainDb": 2.0 },
     { "dstBank": 1, "dstPreset": 89, "name": "Silky Pad",           "source": "fluid",      "srcBank": 0, "srcPreset": 89 },
-    { "dstBank": 8, "dstPreset": 21, "name": "Italian Accordion",   "source": "fluid",      "srcBank": 8, "srcPreset": 21 }
+    { "dstBank": 8, "dstPreset": 21, "name": "GU Italian Accord",   "source": "gu",         "srcBank": 8, "srcPreset": 21 },
+    { "dstBank": 8, "dstPreset": 48, "name": "GU Orchestra Pad",    "source": "gu",         "srcBank": 8, "srcPreset": 48 }
   ],
   "bulkImports": [
     {

@@ -64,6 +64,25 @@ def parse_note(val: str) -> int:
     return max(0, min(127, (octave + 1) * 12 + semi))
 
 
+def read_wav_smpl_loop(wav_path: str):
+    """Read embedded WAV 'smpl' chunk loop points if present; returns (start, end) or (0, 0)."""
+    if not wav_path.lower().endswith(".wav"):
+        return (0, 0)
+    try:
+        with open(wav_path, "rb") as f:
+            data = f.read()
+        idx = data.find(b"smpl")
+        if idx >= 0 and idx + 8 + 36 + 16 <= len(data):
+            nloops = struct.unpack_from("<I", data, idx + 8 + 28)[0]
+            if nloops > 0:
+                ls, le = struct.unpack_from("<II", data, idx + 8 + 36 + 8)
+                if le > ls:
+                    return (ls, le)
+    except Exception:
+        pass
+    return (0, 0)
+
+
 def sec_to_timecents(sec: float) -> int:
     if sec <= 0.0001:
         return -12000
@@ -629,6 +648,11 @@ class SF2Builder:
             lstart = int(float(reg.get("loop_start", "0")))
             lend = int(float(reg.get("loop_end", "0")))
             sf2_loop_mode = 0
+            if lstart == 0 and lend == 0 and lmode_str != "one_shot":
+                wl_s, wl_e = read_wav_smpl_loop(wav_path)
+                if wl_e > wl_s:
+                    lstart, lend = wl_s, wl_e
+                    sf2_loop_mode = 1
             if lmode_str in ("loop_continuous", "loop_sustain") and lend > lstart:
                 sf2_loop_mode = 1 if lmode_str == "loop_continuous" else 3
 
@@ -816,6 +840,11 @@ class SF2Builder:
                 lstart = int(float(reg.get("loop_start", "0")))
                 lend = int(float(reg.get("loop_end", "0")))
                 sf2_loop_mode = 0
+                if lstart == 0 and lend == 0 and lmode_str != "one_shot":
+                    wl_s, wl_e = read_wav_smpl_loop(wav_path)
+                    if wl_e > wl_s:
+                        lstart, lend = wl_s, wl_e
+                        sf2_loop_mode = 1
                 if lmode_str in ("loop_continuous", "loop_sustain") and lend > lstart:
                     sf2_loop_mode = 1 if lmode_str == "loop_continuous" else 3
 

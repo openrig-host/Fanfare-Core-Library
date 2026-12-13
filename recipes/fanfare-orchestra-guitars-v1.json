@@ -1,90 +1,122 @@
 {
   "name": "Fanfare Orchestra & Guitars v1.0",
   "engineer": "Fanfare Sound Library",
-  "copyright": "CC0 1.0 Public Domain — Commercial & Non-Commercial Use Allowed (see CREDITS.md)",
-  "comment": "Fanfare Orchestra & Guitars v1.0 (100% CC0 Public Domain): VSCO 2 Community Edition orchestral strings, brass, woodwinds, harp, timpani & pipe organ (Versilian Studios / Sam Gossner, CC0, stage-leveled +12 dB with velocity-layer RMS balancing), plus FreePats Amped Clean, Jazz & Overdrive Electric Guitars and Yamaha RBX / Lately Basses (FreePats contributors, CC0).",
+  "copyright": "CC BY / CC0 1.0 / GeneralUser GS v2.0 — Commercial & Non-Commercial Use Allowed (see CREDITS.md)",
+  "comment": "Fanfare Orchestra & Guitars v1.0: No Budget Orchestra (CC BY, Jeff Glatt) full string, brass, sax, woodwind, choir, harp & percussion sections + panned ensembles (Fast Ensemble, Concert Strings, Slow Lush Strings, Full Brass, Punchy Pop/Rock Horns, Full Woodwinds, Full Orchestra, Bass & Timpani), GeneralUser GS v2.0 Orchestra Pad, Synth Strings 1-2 & Brass Section (S. Christian Collins), VSCO 2 CE Pizzicato/Spiccato/Pipe Organ (CC0), plus FreePats Amped Clean, Jazz & Overdrive Electric Guitars and Yamaha RBX / Lately Basses (CC0).",
   "output": "../dist/Fanfare-Orchestra-Guitars-v1.sf2",
-  "sources": {},
+  "sources": {
+    "gu": "../sources/upgrades/GeneralUser-GS.sf2"
+  },
   "presets": [
-    { "dstBank": 0, "dstPreset": 0,  "name": "VSCO Violins Sus",     "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz",    "attack": 0.08, "release": 0.55, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 1,  "name": "VSCO Violas Sus",      "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",     "attack": 0.08, "release": 0.55, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 2,  "name": "VSCO Celli Sus",       "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",     "attack": 0.08, "release": 0.55, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 3,  "name": "VSCO Contrabass Sus",  "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz",    "attack": 0.08, "release": 0.55, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 4,  "name": "VSCO Solo Violin",     "sfz": "../sources/VSCO-2-CE/SViolinVib.sfz",         "attack": 0.04, "release": 0.45, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 5,  "name": "VSCO Violins Pizz",    "sfz": "../sources/VSCO-2-CE/ViolinEnsPizz.sfz",      "attack": 0.005, "release": 0.40, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 6,  "name": "VSCO Violins Spicc",   "sfz": "../sources/VSCO-2-CE/ViolinEnsSpic.sfz",      "attack": 0.005, "release": 0.35, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 7,  "name": "VSCO French Horns",    "sfz": "../sources/VSCO-2-CE/FHornSus.sfz",           "attack": 0.04, "release": 0.45, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 8,  "name": "VSCO Trumpet Vib",     "sfz": "../sources/VSCO-2-CE/TrumpetSusVib.sfz",      "attack": 0.02, "release": 0.35, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 9,  "name": "VSCO Trombone",        "sfz": "../sources/VSCO-2-CE/TromboneSus.sfz",        "attack": 0.03, "release": 0.40, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 10, "name": "VSCO Tuba",            "sfz": "../sources/VSCO-2-CE/TubaSus.sfz",            "attack": 0.03, "release": 0.45, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 11, "name": "VSCO Flute Expr",      "sfz": "../sources/VSCO-2-CE/FluteExpVib.sfz",        "attack": 0.03, "release": 0.40, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 12, "name": "VSCO Oboe Vib",        "sfz": "../sources/VSCO-2-CE/OboeSusVib.sfz",         "attack": 0.03, "release": 0.35, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 13, "name": "VSCO Clarinet",        "sfz": "../sources/VSCO-2-CE/ClarinetSus.sfz",        "attack": 0.02, "release": 0.35, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 14, "name": "VSCO Bassoon",         "sfz": "../sources/VSCO-2-CE/BassoonSus.sfz",         "attack": 0.03, "release": 0.35, "gainDb": 12.0 },
-    { "dstBank": 0, "dstPreset": 15, "name": "VSCO Harp",            "sfz": "../sources/VSCO-2-CE/Harp.sfz",               "attack": 0.003, "release": 1.20, "gainDb": 10.0 },
-    { "dstBank": 0, "dstPreset": 16, "name": "VSCO Timpani",         "sfz": "../sources/VSCO-2-CE/Timpani.sfz",            "attack": 0.003, "release": 1.50, "gainDb": 10.0 },
-    { "dstBank": 0, "dstPreset": 17, "name": "VSCO Pipe Organ Full", "sfz": "../sources/VSCO-2-CE/OrganLoud.sfz",          "attack": 0.02, "release": 0.65, "gainDb": 10.0 },
-    { "dstBank": 0, "dstPreset": 18, "name": "VSCO Pipe Organ Soft", "sfz": "../sources/VSCO-2-CE/OrganQuiet.sfz",         "attack": 0.03, "release": 0.65, "gainDb": 12.0 },
+    { "dstBank": 0, "dstPreset": 0,  "name": "NBO Violin Section",   "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/ViolinSect/S1",     "attack": 0.10, "release": 0.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 1,  "name": "NBO Viola",            "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/SoloViola/S1",      "attack": 0.10, "release": 0.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 2,  "name": "NBO Cello Section",    "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Cello/CelloSect/S1",       "attack": 0.10, "release": 0.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 3,  "name": "NBO Double Bass",      "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1",   "attack": 0.08, "release": 0.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 4,  "name": "VSCO Solo Violin",     "sfz": "../sources/VSCO-2-CE/SViolinVib.sfz",                                   "attack": 0.04, "release": 0.45, "gainDb": 12.0 },
+    { "dstBank": 0, "dstPreset": 5,  "name": "VSCO Violins Pizz",    "sfz": "../sources/VSCO-2-CE/ViolinEnsPizz.sfz",                                "attack": 0.005,"release": 0.40, "gainDb": 12.0 },
+    { "dstBank": 0, "dstPreset": 6,  "name": "VSCO Violins Spicc",   "sfz": "../sources/VSCO-2-CE/ViolinEnsSpic.sfz",                                "attack": 0.005,"release": 0.35, "gainDb": 12.0 },
+    { "dstBank": 0, "dstPreset": 7,  "name": "NBO French Horns",     "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/FrenchHorn/HornSect/S1",      "attack": 0.04, "release": 0.45, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 8,  "name": "NBO Trumpets",         "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trumpet/TrumpetSect/S1",      "attack": 0.015,"release": 0.35, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 9,  "name": "NBO Trombones",        "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trombone/TromboneSect/S1",    "attack": 0.02, "release": 0.40, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 10, "name": "NBO Tubas",            "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Tuba/TubaSect/S1",            "attack": 0.03, "release": 0.45, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 11, "name": "NBO Flutes",           "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Flute/FluteSect/S1",          "attack": 0.03, "release": 0.40, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 12, "name": "NBO Oboes",            "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Oboe/OboeSect/S1",            "attack": 0.03, "release": 0.35, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 13, "name": "NBO Clarinets",        "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Clarinet/ClarinetSect/S1",    "attack": 0.02, "release": 0.35, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 14, "name": "NBO Bassoons",         "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Bassoon/BassoonSect/S1",      "attack": 0.03, "release": 0.35, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 15, "name": "NBO Harp",             "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Harp/harp.sfz",               "attack": 0.002,"release": 1.60, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 16, "name": "NBO Timpani",          "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/timpani.sfz",      "attack": 0.002,"release": 2.20, "gainDb": 4.0 },
+    { "dstBank": 0, "dstPreset": 17, "name": "VSCO Pipe Organ Full", "sfz": "../sources/VSCO-2-CE/OrganLoud.sfz",                                    "attack": 0.02, "release": 0.65, "gainDb": 10.0 },
+    { "dstBank": 0, "dstPreset": 18, "name": "VSCO Pipe Organ Soft", "sfz": "../sources/VSCO-2-CE/OrganQuiet.sfz",                                   "attack": 0.03, "release": 0.65, "gainDb": 12.0 },
     { "dstBank": 0, "dstPreset": 19, "name": "Strat Clean Amp",      "sfz": "../sources/freepats/electric-guitar-FSBS-clean/EGuitarFSBS-clean bridge 20260807.sfz", "attack": 0.003, "release": 0.35, "gainDb": 6.0 },
     { "dstBank": 0, "dstPreset": 20, "name": "Strat Jazz Amp",       "sfz": "../sources/freepats/electric-guitar-FSBS-jazz/EGuitarFSBS-jazz bridge 20260807.sfz",   "attack": 0.003, "release": 0.35, "gainDb": 6.0 },
     { "dstBank": 0, "dstPreset": 21, "name": "Strat Overdrive",      "sfz": "../sources/freepats/electric-guitar-FSBS-dist1/EGuitarFSBS-dist1 bridge 20220911.sfz", "attack": 0.003, "release": 0.35, "gainDb": 4.0 },
-    { "dstBank": 0, "dstPreset": 22, "name": "RBX Finger Bass",      "sfz": "../sources/freepats/electric-bass-YR/FingerBassYR 20190930.sfz", "attack": 0.003, "release": 0.25, "gainDb": 4.0 },
-    { "dstBank": 0, "dstPreset": 23, "name": "RBX Picked Bass",      "sfz": "../sources/freepats/electric-bass-YR/PickedBassYR 20190930.sfz", "attack": 0.003, "release": 0.25, "gainDb": 4.0 },
-    { "dstBank": 0, "dstPreset": 24, "name": "Lately Bass",          "sfz": "../sources/freepats/lately-bass/LatelyBass 20240409.sfz",        "attack": 0.003, "release": 0.20, "gainDb": 2.0 },
+    { "dstBank": 0, "dstPreset": 22, "name": "RBX Finger Bass",      "sfz": "../sources/freepats/electric-bass-YR/FingerBassYR 20190930.sfz",        "attack": 0.003, "release": 0.25, "gainDb": 4.0 },
+    { "dstBank": 0, "dstPreset": 23, "name": "RBX Picked Bass",      "sfz": "../sources/freepats/electric-bass-YR/PickedBassYR 20190930.sfz",        "attack": 0.003, "release": 0.25, "gainDb": 4.0 },
+    { "dstBank": 0, "dstPreset": 24, "name": "Lately Bass",          "sfz": "../sources/freepats/lately-bass/LatelyBass 20240409.sfz",               "attack": 0.003, "release": 0.20, "gainDb": 2.0 },
     {
-      "dstBank": 0, "dstPreset": 25, "name": "VSCO Slow Strings",
+      "dstBank": 0, "dstPreset": 25, "name": "NBO Slow Lush Str",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "low", "lokey": 24, "hikey": 55, "panOffset":  140, "attack": 0.38, "release": 1.20, "gainDb": 17.0 },
-        { "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",  "velSelect": "low", "lokey": 36, "hikey": 67, "panOffset":   85, "attack": 0.35, "release": 1.15, "gainDb": 17.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",  "velSelect": "low", "lokey": 48, "hikey": 79, "panOffset":  -45, "attack": 0.32, "release": 1.10, "gainDb": 17.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz", "velSelect": "low", "lokey": 55, "hikey": 100,"panOffset": -135, "attack": 0.30, "release": 1.10, "gainDb": 17.0 }
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1", "lokey": 24, "hikey": 55,  "panOffset":  140, "attack": 0.52, "release": 1.20, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Cello/CelloSect/S1",     "lokey": 36, "hikey": 72,  "panOffset":   90, "attack": 0.50, "release": 1.20, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/ViolinSect/S1",   "lokey": 55, "hikey": 108, "panOffset": -130, "attack": 0.48, "release": 1.20, "gainDb": 3.0 }
       ]
     },
     {
-      "dstBank": 0, "dstPreset": 26, "name": "VSCO Full Strings",
+      "dstBank": 0, "dstPreset": 26, "name": "NBO Concert Strings",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "lokey": 24, "hikey": 55, "panOffset":  140, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",  "velSelect": "all", "lokey": 36, "hikey": 67, "panOffset":   85, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",  "velSelect": "all", "lokey": 48, "hikey": 79, "panOffset":  -45, "attack": 0.08, "release": 0.65, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz", "velSelect": "all", "lokey": 55, "hikey": 100,"panOffset": -135, "attack": 0.08, "release": 0.65, "gainDb": 12.0 }
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1", "lokey": 24, "hikey": 52,  "panOffset":  120, "attack": 0.12, "release": 0.65, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Cello/CelloSect/S1",     "lokey": 36, "hikey": 67,  "panOffset":   75, "attack": 0.12, "release": 0.65, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/SoloViola/S1",    "lokey": 48, "hikey": 76,  "panOffset":  -45, "attack": 0.12, "release": 0.65, "gainDb": 1.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/ViolinSect/S1",   "lokey": 55, "hikey": 108, "panOffset": -120, "attack": 0.12, "release": 0.65, "gainDb": 3.0 }
       ]
     },
     {
-      "dstBank": 0, "dstPreset": 27, "name": "VSCO Full Brass",
+      "dstBank": 0, "dstPreset": 27, "name": "NBO Full Brass",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/TubaSus.sfz",         "velSelect": "all", "lokey": 28, "hikey": 53, "panOffset":  125, "attack": 0.04, "release": 0.45, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/TromboneSus.sfz",     "velSelect": "all", "lokey": 40, "hikey": 67, "panOffset":   75, "attack": 0.03, "release": 0.40, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FHornSus.sfz",        "velSelect": "all", "lokey": 46, "hikey": 77, "panOffset":  -95, "attack": 0.04, "release": 0.45, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/TrumpetSusVib.sfz",   "velSelect": "all", "lokey": 58, "hikey": 92, "panOffset":  -45, "attack": 0.025,"release": 0.35, "gainDb": 12.0 }
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Tuba/TubaSect/S1",           "lokey": 28, "hikey": 53, "panOffset":  120, "attack": 0.025, "release": 0.45, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trombone/TromboneSect/S1",   "lokey": 40, "hikey": 67, "panOffset":   70, "attack": 0.02,  "release": 0.40, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/FrenchHorn/HornSect/S1",     "lokey": 46, "hikey": 77, "panOffset":  -85, "attack": 0.03,  "release": 0.45, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trumpet/TrumpetSect/S1",     "lokey": 58, "hikey": 92, "panOffset":  -45, "attack": 0.015, "release": 0.35, "gainDb": 4.0 }
       ]
     },
     {
-      "dstBank": 0, "dstPreset": 28, "name": "VSCO Full Woodwinds",
+      "dstBank": 0, "dstPreset": 28, "name": "NBO Full Woodwinds",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/BassoonSus.sfz",      "velSelect": "all", "lokey": 34, "hikey": 64, "panOffset":  110, "attack": 0.03, "release": 0.40, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ClarinetSus.sfz",     "velSelect": "all", "lokey": 50, "hikey": 81, "panOffset":   40, "attack": 0.025,"release": 0.38, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/OboeSusVib.sfz",      "velSelect": "all", "lokey": 58, "hikey": 88, "panOffset":  -55, "attack": 0.03, "release": 0.38, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FluteExpVib.sfz",     "velSelect": "all", "lokey": 60, "hikey": 96, "panOffset": -115, "attack": 0.03, "release": 0.42, "gainDb": 12.0 }
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Bassoon/BassoonSect/S1",     "lokey": 34, "hikey": 64, "panOffset":  100, "attack": 0.03, "release": 0.40, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Clarinet/ClarinetSect/S1",   "lokey": 50, "hikey": 81, "panOffset":   35, "attack": 0.02, "release": 0.38, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Oboe/OboeSect/S1",           "lokey": 58, "hikey": 88, "panOffset":  -50, "attack": 0.03, "release": 0.38, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Flute/FluteSect/S1",         "lokey": 60, "hikey": 96, "panOffset": -105, "attack": 0.03, "release": 0.40, "gainDb": 3.0 }
       ]
     },
     {
-      "dstBank": 0, "dstPreset": 29, "name": "VSCO Full Orchestra",
+      "dstBank": 0, "dstPreset": 29, "name": "NBO Full Orchestra",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "velSplit": 95, "lokey": 24, "hikey": 52, "panOffset":  145, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/CelloEnsSusVib.sfz",  "velSelect": "all", "velSplit": 95, "lokey": 36, "hikey": 64, "panOffset":   90, "attack": 0.10, "release": 0.75, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolaEnsSusVib.sfz",  "velSelect": "all", "velSplit": 95, "lokey": 48, "hikey": 76, "panOffset":  -45, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/ViolinEnsSusVib.sfz", "velSelect": "all", "velSplit": 95, "lokey": 55, "hikey": 100,"panOffset": -140, "attack": 0.09, "release": 0.70, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/TubaSus.sfz",         "velSelect": "all", "velSplit": 95, "lokey": 28, "hikey": 48, "panOffset":  120, "attack": 0.06, "release": 0.55, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FHornSus.sfz",        "velSelect": "all", "velSplit": 95, "lokey": 46, "hikey": 72, "panOffset":  -95, "attack": 0.07, "release": 0.60, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/FluteExpVib.sfz",     "velSelect": "all", "velSplit": 95, "lokey": 64, "hikey": 96, "panOffset": -115, "attack": 0.06, "release": 0.55, "gainDb": 12.0 }
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1", "lokey": 24, "hikey": 52, "panOffset":  145, "attack": 0.08, "release": 0.75, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Cello/CelloSect/S1",     "lokey": 36, "hikey": 64, "panOffset":   90, "attack": 0.08, "release": 0.75, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/SoloViola/S1",    "lokey": 48, "hikey": 76, "panOffset":  -45, "attack": 0.08, "release": 0.70, "gainDb": 1.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/ViolinSect/S1",   "lokey": 55, "hikey": 100,"panOffset": -140, "attack": 0.08, "release": 0.70, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Tuba/TubaSect/S1",          "velSplit": 95, "lokey": 28, "hikey": 48, "panOffset":  120, "attack": 0.04, "release": 0.55, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/FrenchHorn/HornSect/S1",    "velSplit": 95, "lokey": 46, "hikey": 72, "panOffset":  -95, "attack": 0.05, "release": 0.60, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Flute/FluteSect/S1",        "velSplit": 95, "lokey": 64, "hikey": 96, "panOffset": -115, "attack": 0.04, "release": 0.55, "gainDb": 3.0 }
       ]
     },
     {
-      "dstBank": 0, "dstPreset": 30, "name": "VSCO Bass & Timpani",
+      "dstBank": 0, "dstPreset": 30, "name": "NBO Bass & Timpani",
       "composite": [
-        { "sfz": "../sources/VSCO-2-CE/ContrabassSusVB.sfz", "velSelect": "all", "velSplit": 95, "lokey": 24, "hikey": 60, "panOffset":   75, "attack": 0.06,  "release": 0.65, "gainDb": 12.0 },
-        { "sfz": "../sources/VSCO-2-CE/Timpani.sfz",         "velSelect": "all",                 "lokey": 36, "hikey": 60, "panOffset":  -65, "attack": 0.003, "release": 1.50, "gainDb": 10.0 }
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1", "lokey": 24, "hikey": 60, "panOffset":   75, "attack": 0.04,  "release": 0.65, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/timpani.sfz",    "lokey": 36, "hikey": 60, "panOffset":  -65, "attack": 0.002, "release": 2.20, "gainDb": 4.5 }
       ]
-    }
+    },
+    {
+      "dstBank": 0, "dstPreset": 31, "name": "NBO Fast Ensemble",
+      "composite": [
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/DoubleBass/BassSect/S1", "lokey": 24, "hikey": 52,  "panOffset":  110, "attack": 0.015, "release": 0.35, "gainDb": 3.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Cello/CelloSect/S1",     "lokey": 36, "hikey": 67,  "panOffset":   70, "attack": 0.015, "release": 0.35, "gainDb": 3.0 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/SoloViola/S1",    "lokey": 48, "hikey": 76,  "panOffset":  -40, "attack": 0.015, "release": 0.35, "gainDb": 1.5 },
+        { "sfz": "../sources/upgrades/nbo_strings/NoBudgetOrch/Violin/ViolinSect/S1",   "lokey": 55, "hikey": 108, "panOffset": -110, "attack": 0.015, "release": 0.35, "gainDb": 3.0 }
+      ]
+    },
+    {
+      "dstBank": 0, "dstPreset": 32, "name": "Punchy Pop/Rock Hrn",
+      "composite": [
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trombone/TromboneSect/S1",   "lokey": 36, "hikey": 69, "panOffset":   80, "attack": 0.006, "release": 0.25, "gainDb": 4.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Sax/SaxSect/S1",             "lokey": 45, "hikey": 81, "panOffset":  -30, "attack": 0.005, "release": 0.22, "gainDb": 4.5 },
+        { "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trumpet/TrumpetSect/S1",     "lokey": 52, "hikey": 92, "panOffset":  -85, "attack": 0.005, "release": 0.22, "gainDb": 5.5 }
+      ]
+    },
+    { "dstBank": 0, "dstPreset": 33, "name": "NBO Sax Section",      "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Sax/SaxSect/S1",                 "attack": 0.01, "release": 0.30, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 34, "name": "NBO Alto Sax",         "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Sax/AltoSax/S1",                 "attack": 0.01, "release": 0.30, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 35, "name": "NBO Tenor Sax",        "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Sax/TenorSax/S1",                "attack": 0.01, "release": 0.30, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 36, "name": "NBO Tenor Sax Growl",  "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Sax/TenorSax/tenorsax_growl.sfz","attack": 0.01, "release": 0.30, "gainDb": 4.0 },
+    { "dstBank": 0, "dstPreset": 37, "name": "NBO Muted Trumpet",    "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Trumpet/TrumpetMute/trumpet_mute.sfz", "attack": 0.015, "release": 0.30, "gainDb": 3.5 },
+    { "dstBank": 0, "dstPreset": 38, "name": "NBO Orch Perc Kit",    "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/orch_kit.sfz",        "attack": 0.002,"release": 1.80, "gainDb": 4.5 },
+    { "dstBank": 0, "dstPreset": 39, "name": "NBO Glockenspiel",     "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/glock.sfz",           "attack": 0.002,"release": 1.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 40, "name": "NBO Marimba",          "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/marimba.sfz",         "attack": 0.002,"release": 1.20, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 41, "name": "NBO Chimes",           "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Percussion/chimes.sfz",          "attack": 0.002,"release": 2.50, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 42, "name": "NBO Choir",            "sfz": "../sources/upgrades/nbo_full/NoBudgetOrch/Choir/choir.sfz",                "attack": 0.20, "release": 0.85, "gainDb": 3.0 },
+    { "dstBank": 0, "dstPreset": 43, "name": "GU Orchestra Pad",     "source": "gu", "srcBank": 8, "srcPreset": 48 },
+    { "dstBank": 0, "dstPreset": 44, "name": "GU Synth Strings 1",   "source": "gu", "srcBank": 0, "srcPreset": 50 },
+    { "dstBank": 0, "dstPreset": 45, "name": "GU Synth Strings 2",   "source": "gu", "srcBank": 0, "srcPreset": 51 },
+    { "dstBank": 0, "dstPreset": 46, "name": "GU Brass Section",     "source": "gu", "srcBank": 0, "srcPreset": 61 }
   ]
 }
